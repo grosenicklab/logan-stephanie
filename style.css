@@ -328,6 +328,18 @@ main {
   object-fit: cover;
   display: block;
 }
+/* Small photo credit just under the frame, outside the clipped box. */
+.section-media:has(.photo-credit) { position: relative; overflow: visible; }
+.photo-credit {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
 .section-media:empty {
   display: flex;
   align-items: center;
@@ -930,6 +942,7 @@ main {
     object-fit: contain;
   }
   .section-body { margin-left: 0; }
+  .photo-credit { position: static; display: block; text-align: right; }
   .map-section {
     grid-template-areas:
       "head"

@@ -20,7 +20,8 @@
         <h2>Food</h2>
       </div>
       <figure class="section-media">
-        <img src="images/travel.jpg" alt="">
+        <img src="images/food.jpg" alt="">
+        <figcaption class="photo-credit">Photo: Cocolia</figcaption>
       </figure>
       <div class="section-body">
         <p class="lead">We're so excited you're joining us! Because things around Mazunte are small, it's high season, and space can be limited, please let us know your preferences for approximate dining times and which activities interest you most, so we can help coordinate.</p>
@@ -110,11 +111,11 @@
         <h2>Fun</h2>
       </div>
       <figure class="section-media">
-        <img src="images/wedding.jpg" alt="">
+        <img src="images/fun.jpg" alt="">
       </figure>
       <div class="section-body">
         <div class="rsvp-form">
-          <p class="meal-note">There's a lot to do around Mazunte, from whales and dolphins to mezcal and sunsets. Tick the things you'd most like to try, and we'll get in touch about your top 3 or 4 to set them up.</p>
+          <p class="meal-note">There's a lot to do around Mazunte, from whales and dolphins to mezcal and sunsets. Tick the things you'd most like to try, and we'll coordinate them with you as the time approaches.</p>
           <fieldset class="field field-activities">
             <legend>What would you like to do? Pick your top 3 or 4</legend>
             <label class="check"><input type="checkbox" name="activities" value="Dolphin & whale boat"> <span>Dolphin &amp; whale watching boat<span class="desc">Humpback whales, spinner dolphins and sea turtles off the coast, highly recommended for those who can do boats</span><span class="when">Morning · 8, 9 or 10 Jan</span></span></label>
@@ -165,22 +166,6 @@
     </form>
   </main>
 
-  <script>
-    // A different random photo per section on each load, from the same
-    // pool as the main page.
-    (function () {
-      const pool = [
-        'schedule.jpg', 'stay.jpg', 'travel.jpg', 'wedding.jpg',
-        'extra-01.jpg', 'extra-04.jpg', 'extra-05.jpg', 'extra-06.jpg'
-      ];
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      document.querySelectorAll('.section-media img')
-        .forEach((img, i) => { img.src = 'images/' + pool[i % pool.length]; });
-    })();
-  </script>
   <script src="preferences.js"></script>
 </body>
 </html>
