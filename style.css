@@ -1058,6 +1058,20 @@ main {
 .budget-table td.num input { text-align: right; width: 7.5rem; }
 .budget-table input.name { width: 14rem; }
 .budget-table tfoot th { font-weight: 400; color: var(--ink-soft); }
+.budget-table tr.cost-group th {
+  padding-top: 1.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink);
+}
+.budget-table tr.cost-subtotal th { font-weight: 400; color: var(--ink-soft); }
+.budget-table tr.cost-subtotal td { font-weight: 500; }
+.budget-table tfoot tr.cost-ours th:first-child,
+.budget-table tfoot tr.cost-ours td { color: var(--ink); font-weight: 600; }
+.budget-table tfoot tr.cost-guests th,
+.budget-table tfoot tr.cost-guests td { border-top: 1px solid var(--ink-soft); }
 .budget-table tfoot td { font-weight: 500; }
 .budget-table .picked input { font-weight: 500; border-bottom-color: var(--accent); }
 .budget-table .better { color: var(--p-ocean); }

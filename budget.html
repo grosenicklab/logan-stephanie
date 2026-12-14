@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -141,6 +141,28 @@
     <section class="section budget-section">
       <div class="section-head">
         <span class="section-num">05</span>
+        <h2>Other costs</h2>
+      </div>
+      <div class="section-body">
+        <p class="lead">What we pay for ourselves. The buyout is paid by the guests renting the bungalows, except our share for Michelle and any empty rooms. Quoted lines are fixed; type an estimate into any open line and the totals update. Estimates are saved in this browser only.</p>
+      </div>
+      <div class="budget-wide">
+        <div class="budget-scroll">
+          <table class="budget-table" id="costs">
+            <thead>
+              <tr><th>Item</th><th class="num">USD</th><th>Type</th><th>Who</th><th>Notes</th></tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <p class="note">Peso quotes are converted at the rate chosen in the “Is it fair?” section. Contingency is a flat $1,000 set aside for surprises. Types: <b>Quote</b> a price we've been given · <b>Model</b> our own calculation · <b>Open</b> not priced yet.</p>
+      </div>
+    </section>
+
+    <section class="section budget-section">
+      <div class="section-head">
+        <span class="section-num">06</span>
         <h2>Resolved</h2>
       </div>
       <div class="section-body">
@@ -167,6 +189,6 @@
     </section>
   </main>
 
-  <script src="budget.js?v=11"></script>
+  <script src="budget.js?v=12"></script>
 </body>
 </html>

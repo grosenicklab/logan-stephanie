@@ -411,6 +411,118 @@ function renderReception(c) {
   document.getElementById('sale').textContent = usd(saleTotal);
 }
 
+// ── Other costs ─────────────────────────────────────────
+
+// Everything beyond the buyout. usd/mxn are fixed amounts; lines with
+// neither are open and take a typed estimate, kept in this browser.
+const MEZCAL_PEOPLE = 20;   // 15–20 expected (13 ticked it on the preferences form); budgeted at the top
+const COST_GROUPS = [
+  ['rooms', 'Rooms at Cocolia'],
+  ['food', 'Food and drink'],
+  ['vendors', 'Vendors'],
+  ['transport', 'Transport'],
+  ['guests', 'Activities and welcome'],
+  ['fees', 'Tips and fees']
+];
+const COSTS = [
+  { id: 'buyout', group: 'rooms', item: 'Cocolia buyout', who: 'Room guests', type: 'Quote', usd: QUOTE, package: true,
+    note: '28 bungalows, 7–10 Jan: full board, gala and cocktail party, tax included. Paid by the guests renting the bungalows, except the lines below.' },
+  { id: 'michelle', group: 'rooms', item: 'Michelle Lee’s share', who: 'Cocolia', type: 'Quote', usd: 741,
+    note: 'Part of the buyout. Her half of the Nature View she shares with Joyce Chung ($1,482 if we cover the whole bungalow).' },
+  { id: 'empty', group: 'rooms', item: 'Empty bungalows', who: 'Cocolia', type: 'Model', usd: 2 * 1482,
+    note: 'Part of the buyout. Up to 2 Nature Views unfilled, at $1,482 each. Ask whether meals for empty rooms come off (attrition, p. 2).' },
+  { id: 'offsite', group: 'food', item: 'Offsite guests at the gala and party', who: 'Cocolia', type: 'Open',
+    note: 'About 23 guests not staying at Cocolia; check whether the package covers them.' },
+  { id: 'alcohol', group: 'food', item: 'Extra alcohol and venue', who: 'Cocolia', type: 'Open', note: 'Anything beyond what the package covers.' },
+  { id: 'corkage', group: 'food', item: 'Corkage', who: 'Cocolia', type: 'Open', note: 'Only if we bring our own alcohol (p. 3).' },
+  { id: 'sound', group: 'vendors', item: 'Sound', who: 'Quinn', type: 'Quote', usd: 1608, note: '' },
+  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Open', note: '' },
+  { id: 'photo', group: 'vendors', item: 'Photographer', who: '', type: 'Model', usdLow: 1500, usd: 2500,
+    note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
+  { id: 'decor', group: 'vendors', item: 'Rentals and decor', who: '', type: 'Open', note: 'Lighting, arch, linens, extra chairs: whatever Cocolia doesn’t supply.' },
+  { id: 'vans', group: 'transport', item: 'Sprinter vans', who: '', type: 'Open',
+    note: 'Wedding-night party shuttle for about 23 offsite guests, plus local runs around Mazunte. Ask for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
+  { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Open',
+    note: 'For us. Ask about insurance, a one-way or airport drop-off fee, and fuel.' },
+  { id: 'mezcal', group: 'guests', item: 'Mezcal tasting, 15–20', who: 'Gota Gorda', type: 'Quote', mxnLow: 1000 * 15 + 600, mxn: 1000 * MEZCAL_PEOPLE + 600,
+    note: `Private tasting at Cocolia on 9 Jan, for 15–20 people (13 interested so far), budgeted at ${MEZCAL_PEOPLE}: MXN 1,000 a head + MXN 600 travel, so MXN 15,600 for 15 and MXN 20,600 for 20; 6 mezcals with salts and fruit. 50% deposit by PayPal. Ask whether tips and IVA are included.` },
+  { id: 'activities', group: 'guests', item: 'Hosted activities', who: 'Efren, Iago', type: 'Open', note: 'Whale and dolphin boat, surf lessons, bioluminescence tour, if we pay for any.' },
+  { id: 'tips', group: 'fees', item: 'Tips', who: '', type: 'Open',
+    note: 'Hotel service is mandatory but unpriced (p. 2 §4): about $1,900–2,700 at 15%. Plus vendors, drivers and boat crew.' },
+  { id: 'fees', group: 'fees', item: 'Payment fees', who: '', type: 'Open', note: 'IVA on invoiced vendors, PayPal and wire fees.' }
+];
+const CONTINGENCY = 1000;   // flat USD set aside for surprises
+const COSTS_KEY = 'ls-wedding-costs-v1';
+let estimates = {};
+try { estimates = JSON.parse(localStorage.getItem(COSTS_KEY)) || {}; } catch (e) { /* none saved */ }
+
+const costUsd = c => c.usd != null ? c.usd : c.mxn != null ? c.mxn / fx() : (Number(estimates[c.id]) || 0);
+const priced = c => c.type !== 'Open' || Number(estimates[c.id]) > 0;
+const sum = list => list.reduce((s, c) => s + costUsd(c), 0);
+
+// Subtotal rows sit in the table body under each group; the footer sums
+// the groups, and both are refreshed as estimates are typed.
+function renderCostTotals() {
+  // The buyout is paid by the room guests; only the lines beside it that
+  // no guest covers (Michelle's share, empty bungalows) count as ours.
+  const ours = c => !c.package;
+  COST_GROUPS.forEach(([key]) => {
+    const lines = COSTS.filter(c => c.group === key);
+    const row = document.querySelector(`#costs tr[data-subtotal="${key}"]`);
+    row.children[0].textContent = key === 'rooms' ? 'Our share' : 'Subtotal';
+    row.children[1].textContent = usd(sum(lines.filter(ours)));
+    const done = lines.filter(priced).length;
+    row.children[2].textContent = done === lines.length ? 'All priced' : `${done} of ${lines.length} priced`;
+  });
+  const roomsOurs = sum(COSTS.filter(c => c.group === 'rooms' && ours(c)));
+  const total = sum(COSTS.filter(ours)) + CONTINGENCY;
+  const unpriced = COSTS.filter(c => !priced(c)).length;
+  const foot = document.querySelector('#costs tfoot');
+  foot.textContent = '';
+  const row = (label, n, note, cls) => foot.append(el('tr', cls ? { class: cls } : {}, el('th', {}, label),
+    el('td', { class: 'num' }, usd(n)), el('th', { colspan: 3 }, note || '')));
+  COST_GROUPS.forEach(([key, name]) => {
+    row(name + (key === 'rooms' ? ', our share' : ''), sum(COSTS.filter(c => c.group === key && ours(c))));
+  });
+  row('Contingency', CONTINGENCY);
+  row('Our total', total, unpriced ? `${unpriced} line${unpriced === 1 ? '' : 's'} not priced yet` : 'Every line priced', 'cost-ours');
+  row('Cocolia buyout, paid by room guests', QUOTE - roomsOurs,
+    `${usd(QUOTE)} less our ${usd(roomsOurs)} share`, 'cost-guests');
+  row('Whole event', QUOTE - roomsOurs + total);
+}
+
+function renderCosts() {
+  const body = document.querySelector('#costs tbody');
+  body.textContent = '';
+  COST_GROUPS.forEach(([key, name]) => {
+    body.append(el('tr', { class: 'cost-group' }, el('th', { colspan: 5 }, name)));
+    COSTS.filter(c => c.group === key).forEach(c => {
+      let amount;
+      if (c.type === 'Open') {
+        amount = el('input', { type: 'number', min: '0', step: '50', inputmode: 'decimal', placeholder: 'estimate', 'aria-label': c.item + ' estimate, USD' });
+        if (estimates[c.id]) amount.value = estimates[c.id];
+        amount.addEventListener('input', () => {
+          if (amount.value) estimates[c.id] = amount.value; else delete estimates[c.id];
+          try { localStorage.setItem(COSTS_KEY, JSON.stringify(estimates)); } catch (e) { /* not saved */ }
+          renderCostTotals();
+        });
+      } else if (c.mxnLow != null || c.usdLow != null) {
+        // A range: both ends are shown, the high end goes into the totals.
+        const low = c.usdLow != null ? c.usdLow : c.mxnLow / fx();
+        amount = usd(low) + '–' + usd(costUsd(c)).slice(1);
+      } else {
+        amount = usd(costUsd(c));
+      }
+      body.append(el('tr', {}, el('td', {}, c.item), el('td', { class: 'num' }, amount),
+        el('td', {}, el('span', { class: 'tag tag-' + c.type.toLowerCase() }, c.type)),
+        el('td', {}, c.who), el('td', { class: 'how' }, c.note)));
+    });
+    body.append(el('tr', { class: 'cost-subtotal', 'data-subtotal': key },
+      el('th', {}, 'Subtotal'), el('td', { class: 'num' }), el('th', { colspan: 3 })));
+  });
+  renderCostTotals();
+}
+
 function renderAll() {
   renderControls();
   const c = compute();
@@ -421,6 +533,7 @@ function renderAll() {
   renderChart();
   renderMeals(c);
   renderReception(c);
+  renderCosts();
 }
 
 // ── Actions ─────────────────────────────────────────────
