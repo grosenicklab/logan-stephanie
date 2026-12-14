@@ -46,7 +46,15 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const err = validate();
-    if (err) { if (status) status.textContent = err; return; }
+    if (err) {
+      if (status) status.textContent = err;
+      // The name box is a long scroll above the button on phones, so
+      // take the guest back to it rather than leave the hint unseen.
+      const name = form.querySelector('[name="names"]');
+      name.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      name.focus({ preventScroll: true });
+      return;
+    }
     if (status) status.textContent = 'Sending…';
     btn.disabled = true;
 
