@@ -438,7 +438,7 @@ const COSTS = [
   { id: 'wine', group: 'food', item: 'Wine, 2–3 cases', who: '', type: 'Model', usdLow: 650, usd: 1000,
     note: 'Maybe: Casa Jipi Sauvignon Blanc Skin Contact (orange, Baja; about $20–35 a bottle in US shops) and Rennersistas Waiting for Tom Rosé (Austria; about €21). For 50–60 people alongside a full bar, about half a bottle each: 24–36 bottles. Casa Jipi is Mexican, so try buying it in Mexico; each adult flying in can bring about 6 litres of wine (8 bottles) duty-free. Add corkage if served at Cocolia.' },
   { id: 'sound', group: 'vendors', item: 'Sound system', who: 'Quinn', type: 'Quote', usd: 1600, note: '' },
-  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Open', note: 'Waiting on numbers from Allegra.' },
+  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Model', usd: 1000, note: 'About $1,000 until Allegra sends her numbers. Ask whether it covers setup, vases and rentals.' },
   { id: 'lighting', group: 'vendors', item: 'Lighting', who: '', type: 'Model', usd: 100, note: '' },
   { id: 'photo', group: 'vendors', item: 'Photography', who: '', type: 'Model', usd: 1500,
     note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
