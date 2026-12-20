@@ -427,14 +427,12 @@ const COST_GROUPS = [
   ['fees', 'Tips and fees']
 ];
 const COSTS = [
-  { id: 'buyout', group: 'rooms', item: 'Cocolia buyout', who: 'Room guests', type: 'Quote', usd: QUOTE, package: true,
-    note: '28 bungalows, 7–10 Jan: full board, gala and cocktail party, tax included. Paid by the guests renting the bungalows, except the lines below.' },
   { id: 'michelle', group: 'rooms', item: 'Michelle Lee’s share', who: 'Cocolia', type: 'Quote', usd: 741,
     note: 'Part of the buyout. Her half of the Nature View she shares with Joyce Chung ($1,482 if we cover the whole bungalow).' },
-  { id: 'empty', group: 'rooms', item: 'Empty bungalows', who: 'Cocolia', type: 'Model', usd: 2 * 1482,
-    note: 'Part of the buyout. Up to 2 Nature Views unfilled, at $1,482 each. Ask whether meals for empty rooms come off (attrition, p. 2).' },
+  { id: 'empty', group: 'rooms', item: 'Empty bungalows', who: 'Cocolia', type: 'Model', usd: 1.5 * 1482,
+    note: 'Part of the buyout. 1½ Nature Views unfilled, at $1,482 each. Ask whether meals for empty rooms come off (attrition, p. 2).' },
   { id: 'offsite', group: 'food', item: 'Offsite guests at the gala and party', who: 'Cocolia', type: 'Open',
-    note: 'About 23 guests not staying at Cocolia; check whether the package covers them.' },
+    note: 'About 16 guests not staying at Cocolia; check whether the package covers them.' },
   { id: 'alcohol', group: 'food', item: 'Extra alcohol and venue', who: 'Cocolia', type: 'Open', note: 'Anything beyond what the package covers.' },
   { id: 'welcome', group: 'food', item: 'Welcome cocktails', who: '', type: 'Model', usd: 2000,
     note: 'Up to $2,000. Check what the package’s cocktail party already covers.' },
@@ -446,7 +444,7 @@ const COSTS = [
     note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
   { id: 'decor', group: 'vendors', item: 'Rentals and decor', who: '', type: 'Open', note: 'Lighting, arch, linens, extra chairs: whatever Cocolia doesn’t supply.' },
   { id: 'vans', group: 'transport', item: 'Sprinter vans and cabs', who: '', type: 'Open',
-    note: 'Wedding-night party shuttle for about 23 offsite guests, plus local runs around Mazunte. Plus cabs for odd runs. Ask the vans for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
+    note: 'Wedding-night party shuttle for about 16 offsite guests, plus local runs around Mazunte. Plus cabs for odd runs. Ask the vans for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
   { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Model', usdLow: 300, usd: 500,
     note: 'For us, about a week from Huatulco airport (HUX) or Puerto Escondido (PXM), each about an hour from Mazunte. Online rates for January are $15–35 a day, but Mexican third-party liability insurance is mandatory and usually added at the counter for about $20–35 a day, so plan on $45–70 a day all in. Ask about a one-way drop-off fee and fuel.' },
   { id: 'mezcal', group: 'guests', item: 'Mezcal tasting, 15–20', who: 'Gota Gorda', type: 'Quote', mxnLow: 1000 * 15 + 600, mxn: 1000 * MEZCAL_PEOPLE + 600,
@@ -476,32 +474,24 @@ const sum = list => list.reduce((s, c) => s + costUsd(c), 0);
 // Subtotal rows sit in the table body under each group; the footer sums
 // the groups, and both are refreshed as estimates are typed.
 function renderCostTotals() {
-  // The buyout is paid by the room guests; only the lines beside it that
-  // no guest covers (Michelle's share, empty bungalows) count as ours.
-  const ours = c => !c.package;
   COST_GROUPS.forEach(([key]) => {
     const lines = COSTS.filter(c => c.group === key);
     const row = document.querySelector(`#costs tr[data-subtotal="${key}"]`);
-    row.children[0].textContent = key === 'rooms' ? 'Our share' : 'Subtotal';
-    row.children[1].textContent = usd(sum(lines.filter(ours)));
+    row.children[1].textContent = usd(sum(lines));
     const done = lines.filter(priced).length;
     row.children[2].textContent = done === lines.length ? 'All priced' : `${done} of ${lines.length} priced`;
   });
-  const roomsOurs = sum(COSTS.filter(c => c.group === 'rooms' && ours(c)));
-  const total = sum(COSTS.filter(ours)) + CONTINGENCY;
+  const total = sum(COSTS) + CONTINGENCY;
   const unpriced = COSTS.filter(c => !priced(c)).length;
   const foot = document.querySelector('#costs tfoot');
   foot.textContent = '';
   const row = (label, n, note, cls) => foot.append(el('tr', cls ? { class: cls } : {}, el('th', {}, label),
     el('td', { class: 'num' }, usd(n)), el('th', { colspan: 3 }, note || '')));
   COST_GROUPS.forEach(([key, name]) => {
-    row(name + (key === 'rooms' ? ', our share' : ''), sum(COSTS.filter(c => c.group === key && ours(c))));
+    row(name, sum(COSTS.filter(c => c.group === key)));
   });
   row('Contingency', CONTINGENCY);
   row('Our total', total, unpriced ? `${unpriced} line${unpriced === 1 ? '' : 's'} not priced yet` : 'Every line priced', 'cost-ours');
-  row('Cocolia buyout, paid by room guests', QUOTE - roomsOurs,
-    `${usd(QUOTE)} less our ${usd(roomsOurs)} share`, 'cost-guests');
-  row('Whole event', QUOTE - roomsOurs + total);
 }
 
 function renderCosts() {
