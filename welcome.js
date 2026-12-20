@@ -10,6 +10,16 @@
   const status = form.querySelector('.rsvp-status');
   const btn = form.querySelector('button[type="submit"]');
 
+  // "Skip for now" greys out its box; the sheet then records "Skipped".
+  const syncSkips = () => {
+    form.querySelectorAll('input[name="skip"]').forEach(box => {
+      const field = form.querySelector(`[name="${box.value}"]`);
+      field.disabled = box.checked;
+      if (box.checked) field.value = '';
+    });
+  };
+  form.querySelectorAll('input[name="skip"]').forEach(b => b.addEventListener('change', syncSkips));
+
   const fail = (msg, field) => {
     if (status) status.textContent = msg;
     // On phones the field can be a long way above the button.
@@ -24,10 +34,19 @@
     if (!form.querySelector('input[name="attending"]:checked')) {
       return fail('Please say whether you can make it.', form.querySelector('input[name="attending"]'));
     }
+    // The headcount is what we pay the bar by, so ask for it from anyone
+    // who might come.
+    const coming = form.querySelector('input[name="attending"]:checked').value !== 'No';
+    if (coming && !form.querySelector('input[name="heads"]:checked')) {
+      return fail('Please tell us how many of you are coming.', form.querySelector('input[name="heads"]'));
+    }
     if (status) status.textContent = 'Sending…';
     btn.disabled = true;
 
-    const payload = Object.fromEntries(new FormData(form));
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data);
+    delete payload.skip;
+    data.getAll('skip').forEach(f => { payload[f] = 'Skipped'; });
     payload.form = 'welcome';
 
     try {
@@ -41,6 +60,7 @@
       if (res && res.ok) {
         if (status) status.textContent = 'Thank you — got it! You can send this again any time if your plans change.';
         form.reset();
+        syncSkips();
       } else {
         if (status) status.textContent = 'Sorry — ' + ((res && res.error) || 'something went wrong. Please email us directly.');
       }
