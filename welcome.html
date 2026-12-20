@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Welcome Drinks &middot; Logan &amp; Stephanie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">Thu · 7 Jan</span>
+        <h2>Welcome Drinks</h2>
+      </div>
+      <figure class="section-media">
+        <img src="images/welcome.jpg" alt="Mermejita Beach from above at sunset">
+      </figure>
+      <div class="section-body">
+        <p class="lead">We can't wait to see you all soon! To welcome you to the wedding, we're taking over a pop-up bar on Mermejita Beach (pictured), for an open bar at sunset with music.</p>
+        <p>We'll start around 5 pm and go until 8 or 9. It's about a 15-minute walk from the hotel, down to the beach and across the sand, and cars will be available for those who don't want the hike. There will be volleyball if you're up for it.</p>
+        <p style="margin-top: 1rem">We really do need a headcount to pay for the bar, so please let us know if you can make it, and when you arrive and leave.</p>
+        <form class="rsvp-form prefs-form welcome-form" novalidate>
+          <div class="field">
+            <label for="welcome-names">Your name(s) <span class="hint">(please fill this in so we know who&rsquo;s coming)</span></label>
+            <input type="text" id="welcome-names" name="names" autocomplete="name">
+          </div>
+          <fieldset class="field">
+            <legend>Can you make it?</legend>
+            <label class="radio"><input type="radio" name="attending" value="Yes"> <span>Yes</span></label>
+            <label class="radio"><input type="radio" name="attending" value="No"> <span>No</span></label>
+            <label class="radio"><input type="radio" name="attending" value="Not sure"> <span>Not sure yet</span></label>
+          </fieldset>
+          <fieldset class="field">
+            <legend>How many of you?</legend>
+            <label class="radio"><input type="radio" name="heads" value="1"> <span>1</span></label>
+            <label class="radio"><input type="radio" name="heads" value="2"> <span>2</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="welcome-arrival">When do you arrive? <span class="hint">(day and time, with your flight number if you have it)</span></label>
+            <input type="text" id="welcome-arrival" name="arrival" placeholder="e.g. 7 Jan, 1:15 pm, VB 1234 into Huatulco">
+          </div>
+          <div class="field">
+            <label for="welcome-departure">When do you leave? <span class="hint">(day and time, with your flight number if you have it)</span></label>
+            <input type="text" id="welcome-departure" name="departure" placeholder="e.g. 10 Jan, 2 pm, VB 1235 from Huatulco">
+          </div>
+          <div class="field">
+            <label for="welcome-notes">Any questions?</label>
+            <textarea id="welcome-notes" name="notes" rows="2"></textarea>
+          </div>
+          <button type="submit">Send</button>
+          <p class="rsvp-status" aria-live="polite"></p>
+        </form>
+        <p class="note"><a href="index.html">&larr; Back to the invitation</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="welcome.js?v=1"></script>
+</body>
+</html>

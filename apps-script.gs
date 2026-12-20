@@ -22,6 +22,7 @@ function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.form === 'preferences') return savePreferences(body);
+    if (body.form === 'welcome') return saveWelcome(body);
     const attending = String(body.attending || '').trim().toLowerCase();
     const room = String(body.room || '').trim();
     const names = String(body.names || '').trim();
@@ -158,6 +159,42 @@ function savePreferences(body) {
     time(body.dinner)
   ].concat(ACTIVITIES.map(a => picked.has(a) ? 1 : ''), [dayChoices, String(body.notes || '').trim()]));
 
+  return respond({ ok: true });
+}
+
+/* Welcome tab — one row per submission from welcome.html (the 7 Jan
+   beach bar). Created with its header on the first submission; a later
+   submission from the same guest is a newer row, not an update. */
+
+const WELCOME_SHEET = 'Welcome';
+
+function saveWelcome(body) {
+  const names = String(body.names || '').trim();
+  if (!names) {
+    return respond({ ok: false, error: 'name required' });
+  }
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(WELCOME_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(WELCOME_SHEET);
+    const header = ['Date', 'Names', 'Coming', 'Heads', 'Arrival', 'Departure', 'Notes'];
+    sheet.getRange(1, 1, 1, header.length)
+      .setValues([header])
+      .setFontWeight('bold')
+      .setBackground('#efefef');
+    sheet.setFrozenRows(1);
+  }
+  // Leading apostrophe keeps the head count as typed text.
+  const text = v => v ? "'" + String(v).trim() : '';
+  sheet.appendRow([
+    new Date(),
+    names,
+    String(body.attending || ''),
+    text(body.heads),
+    String(body.arrival || '').trim(),
+    String(body.departure || '').trim(),
+    String(body.notes || '').trim()
+  ]);
   return respond({ ok: true });
 }
 
