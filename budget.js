@@ -415,13 +415,15 @@ function renderReception(c) {
 
 // Everything beyond the buyout. usd/mxn are fixed amounts; lines with
 // neither are open and take a typed estimate, kept in this browser.
+const BOAT_PEOPLE = 23;     // ticked the boat on the preferences form, 20 Dec
+const MASSAGE_PEOPLE = 12;  // ticked a massage, 20 Dec
 const MEZCAL_PEOPLE = 20;   // 15–20 expected (13 ticked it on the preferences form); budgeted at the top
 const COST_GROUPS = [
   ['rooms', 'Rooms at Cocolia'],
   ['food', 'Food and drink'],
   ['vendors', 'Vendors'],
   ['transport', 'Transport'],
-  ['guests', 'Activities and welcome'],
+  ['guests', 'Activities'],
   ['fees', 'Tips and fees']
 ];
 const COSTS = [
@@ -434,19 +436,30 @@ const COSTS = [
   { id: 'offsite', group: 'food', item: 'Offsite guests at the gala and party', who: 'Cocolia', type: 'Open',
     note: 'About 23 guests not staying at Cocolia; check whether the package covers them.' },
   { id: 'alcohol', group: 'food', item: 'Extra alcohol and venue', who: 'Cocolia', type: 'Open', note: 'Anything beyond what the package covers.' },
+  { id: 'welcome', group: 'food', item: 'Welcome cocktails', who: '', type: 'Model', usd: 2000,
+    note: 'Up to $2,000. Check what the package’s cocktail party already covers.' },
+  { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 1000, note: 'Our bar tab there, about $1,000.' },
   { id: 'corkage', group: 'food', item: 'Corkage', who: 'Cocolia', type: 'Open', note: 'Only if we bring our own alcohol (p. 3).' },
-  { id: 'sound', group: 'vendors', item: 'Sound', who: 'Quinn', type: 'Quote', usd: 1608, note: '' },
-  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Open', note: '' },
-  { id: 'photo', group: 'vendors', item: 'Photographer', who: '', type: 'Model', usdLow: 1500, usd: 2500,
+  { id: 'sound', group: 'vendors', item: 'Sound system', who: 'Quinn', type: 'Quote', usd: 1600, note: '' },
+  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Open', note: 'Waiting on numbers from Allegra.' },
+  { id: 'photo', group: 'vendors', item: 'Photography', who: '', type: 'Model', usdLow: 1500, usd: 2500,
     note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
   { id: 'decor', group: 'vendors', item: 'Rentals and decor', who: '', type: 'Open', note: 'Lighting, arch, linens, extra chairs: whatever Cocolia doesn’t supply.' },
-  { id: 'vans', group: 'transport', item: 'Sprinter vans', who: '', type: 'Open',
-    note: 'Wedding-night party shuttle for about 23 offsite guests, plus local runs around Mazunte. Ask for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
-  { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Open',
-    note: 'For us. Ask about insurance, a one-way or airport drop-off fee, and fuel.' },
+  { id: 'vans', group: 'transport', item: 'Sprinter vans and cabs', who: '', type: 'Open',
+    note: 'Wedding-night party shuttle for about 23 offsite guests, plus local runs around Mazunte. Plus cabs for odd runs. Ask the vans for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
+  { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Model', usdLow: 300, usd: 500,
+    note: 'For us, about a week from Huatulco airport (HUX) or Puerto Escondido (PXM), each about an hour from Mazunte. Online rates for January are $15–35 a day, but Mexican third-party liability insurance is mandatory and usually added at the counter for about $20–35 a day, so plan on $45–70 a day all in. Ask about a one-way drop-off fee and fuel.' },
   { id: 'mezcal', group: 'guests', item: 'Mezcal tasting, 15–20', who: 'Gota Gorda', type: 'Quote', mxnLow: 1000 * 15 + 600, mxn: 1000 * MEZCAL_PEOPLE + 600,
     note: `Private tasting at Cocolia on 9 Jan, for 15–20 people (13 interested so far), budgeted at ${MEZCAL_PEOPLE}: MXN 1,000 a head + MXN 600 travel, so MXN 15,600 for 15 and MXN 20,600 for 20; 6 mezcals with salts and fruit. 50% deposit by PayPal. Ask whether tips and IVA are included.` },
-  { id: 'activities', group: 'guests', item: 'Hosted activities', who: 'Efren, Iago', type: 'Open', note: 'Whale and dolphin boat, surf lessons, bioluminescence tour, if we pay for any.' },
+  { id: 'boats', group: 'guests', item: `Dolphin and whale boats, ${BOAT_PEOPLE}`, who: 'Efren', type: 'Model', mxn: 500 * BOAT_PEOPLE,
+    note: `MXN 500 a person, typically; ${BOAT_PEOPLE} people ticked it on the preferences form. Mornings, 8–10 Jan.` },
+  { id: 'massage', group: 'guests', item: `Massages, ${MASSAGE_PEOPLE}`, who: '', type: 'Model', mxnLow: 1500 * MASSAGE_PEOPLE, mxn: 2000 * MASSAGE_PEOPLE,
+    note: `MXN 1,500–2,000 a person for an hour; ${MASSAGE_PEOPLE} people ticked it on the preferences form. 8 or 9 Jan.` },
+  { id: 'biolum', group: 'guests', item: 'Bioluminescence tour', who: '', type: 'Open',
+    note: 'Laguna de Manialtepec, evening of 9 Jan, about 1½ hours away: boat plus transport there and back.' },
+  { id: 'surf', group: 'guests', item: 'Surf lessons', who: 'Iago', type: 'Open', note: 'San Agustinillo, 8 and 9 Jan.' },
+  { id: 'yoga', group: 'guests', item: 'Yoga', who: '', type: 'Open', note: 'Morning sessions, 8–10 Jan.' },
+  { id: 'activities', group: 'guests', item: 'Other activities', who: '', type: 'Open', note: 'Anything else we host.' },
   { id: 'tips', group: 'fees', item: 'Tips', who: '', type: 'Open',
     note: 'Hotel service is mandatory but unpriced (p. 2 §4): about $1,900–2,700 at 15%. Plus vendors, drivers and boat crew.' },
   { id: 'fees', group: 'fees', item: 'Payment fees', who: '', type: 'Open', note: 'IVA on invoiced vendors, PayPal and wire fees.' }
