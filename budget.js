@@ -417,6 +417,7 @@ function renderReception(c) {
 // neither are open and take a typed estimate, kept in this browser.
 const BOAT_PEOPLE = 23;     // ticked the boat on the preferences form, 20 Dec
 const MASSAGE_PEOPLE = 12;  // ticked a massage, 20 Dec
+const YOGA_PEOPLE = 13;     // ticked yoga, 20 Dec
 const MEZCAL_PEOPLE = 20;   // 15–20 expected (13 ticked it on the preferences form); budgeted at the top
 const COST_GROUPS = [
   ['rooms', 'Rooms at Cocolia'],
@@ -429,20 +430,18 @@ const COST_GROUPS = [
 const COSTS = [
   { id: 'michelle', group: 'rooms', item: 'Michelle Lee’s share', who: 'Cocolia', type: 'Quote', usd: 741,
     note: 'Part of the buyout. Her half of the Nature View she shares with Joyce Chung ($1,482 if we cover the whole bungalow).' },
-  { id: 'empty', group: 'rooms', item: 'Empty bungalows', who: 'Cocolia', type: 'Model', usd: 1.5 * 1482,
-    note: 'Part of the buyout. 1½ Nature Views unfilled, at $1,482 each. Ask whether meals for empty rooms come off (attrition, p. 2).' },
-  { id: 'offsite', group: 'food', item: 'Offsite guests at the gala and party', who: 'Cocolia', type: 'Open',
-    note: 'About 16 guests not staying at Cocolia; check whether the package covers them.' },
-  { id: 'alcohol', group: 'food', item: 'Extra alcohol and venue', who: 'Cocolia', type: 'Open', note: 'Anything beyond what the package covers.' },
-  { id: 'welcome', group: 'food', item: 'Welcome cocktails', who: '', type: 'Model', usd: 2000,
-    note: 'Up to $2,000. Check what the package’s cocktail party already covers.' },
-  { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 1000, note: 'Our bar tab there, about $1,000.' },
-  { id: 'corkage', group: 'food', item: 'Corkage', who: 'Cocolia', type: 'Open', note: 'Only if we bring our own alcohol (p. 3).' },
+  { id: 'nora', group: 'rooms', item: 'Nora and David’s bungalow', who: 'Cocolia', type: 'Quote', usd: 1482,
+    note: 'Part of the buyout. A full Nature View for the three nights.' },
+  { id: 'welcome', group: 'food', item: 'Welcome drinks, Mermejita pop-up', who: '', type: 'Model', usd: 1000,
+    note: 'Open bar at sunset on 7 Jan, about $1,000. Headcount comes from the welcome page form.' },
+  { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 750, note: 'Our bar tab there, about $750.' },
+  { id: 'wine', group: 'food', item: 'Wine, 2–3 cases', who: '', type: 'Model', usdLow: 650, usd: 1000,
+    note: 'Maybe: Casa Jipi Sauvignon Blanc Skin Contact (orange, Baja; about $20–35 a bottle in US shops) and Rennersistas Waiting for Tom Rosé (Austria; about €21). For 50–60 people alongside a full bar, about half a bottle each: 24–36 bottles. Casa Jipi is Mexican, so try buying it in Mexico; each adult flying in can bring about 6 litres of wine (8 bottles) duty-free. Add corkage if served at Cocolia.' },
   { id: 'sound', group: 'vendors', item: 'Sound system', who: 'Quinn', type: 'Quote', usd: 1600, note: '' },
   { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Open', note: 'Waiting on numbers from Allegra.' },
-  { id: 'photo', group: 'vendors', item: 'Photography', who: '', type: 'Model', usdLow: 1500, usd: 2500,
+  { id: 'lighting', group: 'vendors', item: 'Lighting', who: '', type: 'Model', usd: 100, note: '' },
+  { id: 'photo', group: 'vendors', item: 'Photography', who: '', type: 'Model', usd: 1500,
     note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
-  { id: 'decor', group: 'vendors', item: 'Rentals and decor', who: '', type: 'Open', note: 'Lighting, arch, linens, extra chairs: whatever Cocolia doesn’t supply.' },
   { id: 'vans', group: 'transport', item: 'Sprinter vans and cabs', who: '', type: 'Open',
     note: 'Wedding-night party shuttle for about 16 offsite guests, plus local runs around Mazunte. Plus cabs for odd runs. Ask the vans for an hourly or flat rate, waiting time, late-night surcharge, driver tip and IVA.' },
   { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Model', usdLow: 300, usd: 500,
@@ -456,7 +455,8 @@ const COSTS = [
   { id: 'biolum', group: 'guests', item: 'Bioluminescence tour', who: '', type: 'Open',
     note: 'Laguna de Manialtepec, evening of 9 Jan, about 1½ hours away: boat plus transport there and back.' },
   { id: 'surf', group: 'guests', item: 'Surf lessons', who: 'Iago', type: 'Open', note: 'San Agustinillo, 8 and 9 Jan.' },
-  { id: 'yoga', group: 'guests', item: 'Yoga', who: '', type: 'Open', note: 'Morning sessions, 8–10 Jan.' },
+  { id: 'yoga', group: 'guests', item: `Yoga, ${YOGA_PEOPLE}`, who: '', type: 'Model', mxnLow: 200 * YOGA_PEOPLE, mxn: 200 * YOGA_PEOPLE * 3,
+    note: `MXN 200 a person a session, typically; ${YOGA_PEOPLE} people ticked it on the preferences form. One session each up to all three mornings, 8–10 Jan.` },
   { id: 'activities', group: 'guests', item: 'Other activities', who: '', type: 'Open', note: 'Anything else we host.' },
   { id: 'tips', group: 'fees', item: 'Tips', who: '', type: 'Open',
     note: 'Hotel service is mandatory but unpriced (p. 2 §4): about $1,900–2,700 at 15%. Plus vendors, drivers and boat crew.' },
