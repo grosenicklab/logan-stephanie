@@ -416,7 +416,7 @@ function renderReception(c) {
 // Everything beyond the buyout. usd/mxn are fixed amounts; lines with
 // neither are open and take a typed estimate, kept in this browser.
 const BOAT_PEOPLE = 23;     // ticked the boat on the preferences form, 20 Dec
-const MASSAGE_PEOPLE = 12;  // ticked a massage, 20 Dec
+const SURF_PEOPLE = 4;      // ticked surf lessons, 20 Dec
 const YOGA_PEOPLE = 13;     // ticked yoga, 20 Dec
 const MEZCAL_PEOPLE = 20;   // 15–20 expected (13 ticked it on the preferences form); budgeted at the top
 const COST_GROUPS = [
@@ -434,11 +434,13 @@ const COSTS = [
     note: 'Part of the buyout. A full Nature View for the three nights.' },
   { id: 'welcome', group: 'food', item: 'Welcome drinks, Mermejita pop-up', who: '', type: 'Model', usd: 1000,
     note: 'Open bar at sunset on 7 Jan, about $1,000. Headcount comes from the welcome page form.' },
-  { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 750, note: 'Our bar tab there, about $750.' },
-  { id: 'wine', group: 'food', item: 'Wine, 2–3 cases', who: '', type: 'Model', usdLow: 650, usd: 1000,
-    note: 'Maybe: Casa Jipi Sauvignon Blanc Skin Contact (orange, Baja; about $20–35 a bottle in US shops) and Rennersistas Waiting for Tom Rosé (Austria; about €21). For 50–60 people alongside a full bar, about half a bottle each: 24–36 bottles. Casa Jipi is Mexican, so try buying it in Mexico; each adult flying in can bring about 6 litres of wine (8 bottles) duty-free. Add corkage if served at Cocolia.' },
+  { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 1000, note: 'Our bar tab for the party, 10 pm–2 am on 8 Jan, about $1,000.' },
+  { id: 'wine', group: 'food', item: 'Wine, 2–3 cases', who: '', type: 'Model', usdLow: 24 * 20, usd: 36 * 25,
+    note: 'Maybe: Casa Jipi Sauvignon Blanc Skin Contact (orange, Baja; about $20–35 a bottle in US shops) and Rennersistas Waiting for Tom Rosé (Austria; about €21). For 50–60 people alongside a full bar, about half a bottle each: 24–36 bottles, budgeted at $20–25 a bottle. Casa Jipi is Mexican, so try buying it in Mexico; each adult flying in can bring about 6 litres of wine (8 bottles) duty-free. Add corkage if served at Cocolia.' },
   { id: 'sound', group: 'vendors', item: 'Sound system', who: 'Quinn', type: 'Quote', usd: 1600, note: '' },
-  { id: 'flowers', group: 'vendors', item: 'Flowers', who: 'Allegra', type: 'Model', usd: 1000, note: 'About $1,000 until Allegra sends her numbers. Ask whether it covers setup, vases and rentals.' },
+  { id: 'flowers', group: 'vendors', item: 'Flowers: materials', who: 'Allegra', type: 'Quote', usd: 1000, note: 'Raw flowers.' },
+  { id: 'flowersDriver', group: 'vendors', item: 'Flowers: driver and work days', who: 'Allegra', type: 'Quote', usd: 1500, note: '' },
+  { id: 'flowersDesigner', group: 'vendors', item: 'Flowers: floral designer', who: 'Allegra', type: 'Quote', usd: 2000, note: 'Designer’s work, plus food and lodging.' },
   { id: 'lighting', group: 'vendors', item: 'Lighting', who: '', type: 'Model', usd: 100, note: '' },
   { id: 'photo', group: 'vendors', item: 'Photography', who: '', type: 'Model', usd: 1500,
     note: 'Typical for a local Oaxaca-coast photographer for the wedding day (about $245/hour, 4-hour minimum; Puerto Vallarta packages start at $850–975). Flying one in from the US runs $3,500–7,500 plus $800–2,000 travel.' },
@@ -450,11 +452,10 @@ const COSTS = [
     note: `Private tasting at Cocolia on 9 Jan, for 15–20 people (13 interested so far), budgeted at ${MEZCAL_PEOPLE}: MXN 1,000 a head + MXN 600 travel, so MXN 15,600 for 15 and MXN 20,600 for 20; 6 mezcals with salts and fruit. 50% deposit by PayPal. Ask whether tips and IVA are included.` },
   { id: 'boats', group: 'guests', item: `Dolphin and whale boats, ${BOAT_PEOPLE}`, who: 'Efren', type: 'Model', mxn: 500 * BOAT_PEOPLE,
     note: `MXN 500 a person, typically; ${BOAT_PEOPLE} people ticked it on the preferences form. Mornings, 8–10 Jan.` },
-  { id: 'massage', group: 'guests', item: `Massages, ${MASSAGE_PEOPLE}`, who: '', type: 'Model', mxnLow: 1500 * MASSAGE_PEOPLE, mxn: 2000 * MASSAGE_PEOPLE,
-    note: `MXN 1,500–2,000 a person for an hour; ${MASSAGE_PEOPLE} people ticked it on the preferences form. 8 or 9 Jan.` },
   { id: 'biolum', group: 'guests', item: 'Bioluminescence tour', who: '', type: 'Open',
     note: 'Laguna de Manialtepec, evening of 9 Jan, about 1½ hours away: boat plus transport there and back.' },
-  { id: 'surf', group: 'guests', item: 'Surf lessons', who: 'Iago', type: 'Open', note: 'San Agustinillo, 8 and 9 Jan.' },
+  { id: 'surf', group: 'guests', item: `Surf lessons, ${SURF_PEOPLE}`, who: 'Iago', type: 'Model', mxn: 500 * SURF_PEOPLE,
+    note: `MXN 500 a person, the low end of the Mazunte rate (about MXN 500–800); ${SURF_PEOPLE} people ticked it on the preferences form. San Agustinillo, 8 and 9 Jan. Confirm with Iago.` },
   { id: 'yoga', group: 'guests', item: `Yoga, ${YOGA_PEOPLE}`, who: '', type: 'Model', mxnLow: 200 * YOGA_PEOPLE, mxn: 200 * YOGA_PEOPLE * 3,
     note: `MXN 200 a person a session, typically; ${YOGA_PEOPLE} people ticked it on the preferences form. One session each up to all three mornings, 8–10 Jan.` },
   { id: 'activities', group: 'guests', item: 'Other activities', who: '', type: 'Open', note: 'Anything else we host.' },
