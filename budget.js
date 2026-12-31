@@ -415,10 +415,10 @@ function renderReception(c) {
 
 // Everything beyond the buyout. usd/mxn are fixed amounts; lines with
 // neither are open and take a typed estimate, kept in this browser.
-const BOAT_PEOPLE = 23;     // ticked the boat on the preferences form, 20 Dec
+const BOAT_PEOPLE = 50;     // form sign-ups plus those Logan added, 31 Dec; allows for a few more
 const SURF_PEOPLE = 4;      // ticked surf lessons, 20 Dec
 const YOGA_PEOPLE = 13;     // ticked yoga, 20 Dec
-const MEZCAL_PEOPLE = 33;   // 13 ticked it, Ryan said yes, and 19 more expected from those yet to answer
+const MEZCAL_PEOPLE = 25;   // planned headcount
 const COST_GROUPS = [
   ['rooms', 'Rooms at Cocolia'],
   ['food', 'Food and drink'],
@@ -432,28 +432,24 @@ const COSTS = [
     note: 'Part of the buyout. Her half of the Nature View she shares with Joyce Chung ($1,482 if we cover the whole bungalow).' },
   { id: 'nora', group: 'rooms', item: 'Nora and David’s bungalow, half', who: 'Cocolia', type: 'Quote', usd: 0.5 * 1482,
     note: 'Part of the buyout. Half a Nature View for the three nights ($1,482 for the whole bungalow).' },
-  { id: 'welcome', group: 'food', item: 'Welcome drinks, Mermejita pop-up', who: '', type: 'Model', usd: 1000,
-    note: 'Open bar at sunset on 7 Jan, about $1,000. Headcount comes from the welcome page form.' },
+  { id: 'welcome', group: 'food', item: 'Welcome drinks, Mermejita pop-up', who: 'Pacífica', type: 'Quote', mxn: 26450,
+    note: 'Open bar at sunset on 7 Jan: MXN 26,450. 50% deposit beforehand. Headcount comes from the welcome page form.' },
   { id: 'posada', group: 'food', item: 'Posada México bar', who: 'Posada México', type: 'Model', usd: 1000, note: 'Our bar tab for the party, 10 pm–2 am on 8 Jan, about $1,000.' },
-  { id: 'wine', group: 'food', item: 'Wine, 2–3 cases', who: '', type: 'Model', usdLow: 24 * 20, usd: 36 * 25,
-    note: 'Maybe: Casa Jipi Sauvignon Blanc Skin Contact (orange, Baja; about $20–35 a bottle in US shops) and Rennersistas Waiting for Tom Rosé (Austria; about €21). For 50–60 people alongside a full bar, about half a bottle each: 24–36 bottles, budgeted at $20–25 a bottle. Casa Jipi is Mexican, so try buying it in Mexico; each adult flying in can bring about 6 litres of wine (8 bottles) duty-free. Add corkage if served at Cocolia.' },
   { id: 'sound', group: 'vendors', item: 'Sound system', who: 'Quinn', type: 'Quote', usd: 1600, note: '' },
   { id: 'flowers', group: 'vendors', item: 'Flowers: materials', who: 'Allegra', type: 'Quote', usd: 1000, note: 'Raw flowers.' },
   { id: 'flowersDriver', group: 'vendors', item: 'Flowers: driver and work days', who: 'Allegra', type: 'Quote', usd: 1500, note: '' },
   { id: 'flowersDesigner', group: 'vendors', item: 'Flowers: floral designer', who: 'Allegra', type: 'Quote', usd: 2000, note: 'Designer’s work, plus food and lodging.' },
   { id: 'lighting', group: 'vendors', item: 'Lighting', who: '', type: 'Model', usd: 100, note: '' },
-  { id: 'photo', group: 'vendors', item: 'Photography', who: 'Nikhol Esteras', type: 'Model', usd: 2600,
-    note: 'Her starting package on WeddingWire (undated): multiple locations, digital files, proofs, slideshow. Her popular package is $3,600 with a second shooter and album. Confirm 8 Jan availability, current price and travel.' },
-  { id: 'vans', group: 'transport', item: 'Sprinter vans and cabs', who: '', type: 'Model', usdLow: 800, usd: 1400,
-    note: 'Party night, 65 people Cocolia to Zipolite and back: 4 Sprinters out 9:30–10 pm, then 2 looping back until the last run at 3 or 4 am (about MXN 11,000–19,000 from a local driver, with the after-midnight extra and tips; a Huatulco or Puerto Escondido transfer company would charge more). Plus cars to Mermejita for the welcome drinks and local cab runs (about $250–400). Ask for a flat price covering waiting time, the after-midnight surcharge, driver tips and IVA, and whether the vans can reach the Zipolite venue.' },
+  { id: 'photo', group: 'vendors', item: 'Photography', who: 'To book', type: 'Model', usd: 2600,
+    note: 'Nikhol Esteras can’t do 8 Jan. Kept at her $2,600 starting price as a placeholder until we book someone.' },
+  { id: 'vans', group: 'transport', item: 'Sprinter vans, 65', who: '', type: 'Quote', mxn: 200 * 65,
+    note: 'Party night, Cocolia to Zipolite and back: MXN 200 a person for 65 people, so MXN 13,000.' },
   { id: 'car', group: 'transport', item: 'Car rental', who: '', type: 'Model', usdLow: 300, usd: 500,
     note: 'For us, about a week from Huatulco airport (HUX) or Puerto Escondido (PXM), each about an hour from Mazunte. Online rates for January are $15–35 a day, but Mexican third-party liability insurance is mandatory and usually added at the counter for about $20–35 a day, so plan on $45–70 a day all in. Ask about a one-way drop-off fee and fuel.' },
-  { id: 'mezcal', group: 'guests', item: 'Mezcal tasting, 32–33', who: 'Gota Gorda', type: 'Quote', mxnLow: 1000 * 32 + 600, mxn: 1000 * MEZCAL_PEOPLE + 600,
-    note: `Private tasting at Cocolia on 9 Jan, for 32–33 people: 13 ticked it, Ryan said it sounds great, and 19 expected from those yet to answer (everyone but Simeon, Iago and Quinn). MXN 1,000 a head + MXN 600 travel, so MXN 32,600–33,600; ask whether a group this size needs two sessions; 6 mezcals with salts and fruit. 50% deposit by PayPal. Ask whether tips and IVA are included.` },
+  { id: 'mezcal', group: 'guests', item: `Mezcal tasting, ${MEZCAL_PEOPLE}`, who: 'Gota Gorda', type: 'Quote', mxn: 1000 * MEZCAL_PEOPLE + 600,
+    note: `Private tasting at Cocolia on 9 Jan, for ${MEZCAL_PEOPLE} people (13 ticked it on the form so far). MXN 1,000 a head + MXN 600 travel, so MXN ${(1000 * MEZCAL_PEOPLE + 600).toLocaleString('en-US')}; ask whether a group this size needs two sessions; 6 mezcals with salts and fruit. 50% deposit by PayPal. Ask whether tips and IVA are included.` },
   { id: 'boats', group: 'guests', item: `Dolphin and whale boats, ${BOAT_PEOPLE}`, who: 'Efren', type: 'Model', mxn: 500 * BOAT_PEOPLE,
-    note: `MXN 500 a person, typically; ${BOAT_PEOPLE} people ticked it on the preferences form. Mornings, 8–10 Jan.` },
-  { id: 'biolum', group: 'guests', item: 'Bioluminescence tour', who: '', type: 'Open',
-    note: 'Laguna de Manialtepec, evening of 9 Jan, about 1½ hours away: boat plus transport there and back.' },
+    note: `MXN 500 a person, typically; about ${BOAT_PEOPLE} people across mornings 7–10 Jan, most on the 8th.` },
   { id: 'surf', group: 'guests', item: `Surf lessons, ${SURF_PEOPLE}`, who: 'Iago', type: 'Model', mxn: 500 * SURF_PEOPLE,
     note: `MXN 500 a person, the low end of the Mazunte rate (about MXN 500–800); ${SURF_PEOPLE} people ticked it on the preferences form. San Agustinillo, 8 and 9 Jan. Confirm with Iago.` },
   { id: 'yoga', group: 'guests', item: `Yoga, ${YOGA_PEOPLE}`, who: '', type: 'Model', mxnLow: 200 * YOGA_PEOPLE, mxn: 200 * YOGA_PEOPLE * 3,
