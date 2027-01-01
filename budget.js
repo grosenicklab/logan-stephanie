@@ -448,7 +448,7 @@ const COSTS = [
     note: 'For us, about a week from Huatulco airport (HUX) or Puerto Escondido (PXM), each about an hour from Mazunte. Online rates for January are $15–35 a day, but Mexican third-party liability insurance is mandatory and usually added at the counter for about $20–35 a day, so plan on $45–70 a day all in. Ask about a one-way drop-off fee and fuel.' },
   { id: 'mezcal', group: 'guests', item: `Mezcal tasting, ${MEZCAL_PEOPLE}`, who: 'Felipe', type: 'Model', usd: 1000,
     note: `Private tasting at the wedding house on 9 Jan, about 7–8:30 pm after the Punta Cometa sunset, for about ${MEZCAL_PEOPLE} people. Led by Felipe. Budget set at $1,000 for the mezcal and food.` },
-  { id: 'boats', group: 'guests', item: `Dolphin and whale boats, ${BOAT_PEOPLE}`, who: 'Efren', type: 'Model', mxn: 500 * BOAT_PEOPLE,
+  { id: 'boats', group: 'guests', item: `Dolphin and whale boats, ${BOAT_PEOPLE}`, who: 'Efrin', type: 'Model', mxn: 500 * BOAT_PEOPLE,
     note: `MXN 500 a person, typically; about ${BOAT_PEOPLE} people across mornings 7–10 Jan, most on the 8th.` },
   { id: 'surf', group: 'guests', item: `Surf lessons, ${SURF_PEOPLE}`, who: 'Iago', type: 'Model', mxn: 500 * SURF_PEOPLE,
     note: `MXN 500 a person, the low end of the Mazunte rate (about MXN 500–800); ${SURF_PEOPLE} people ticked it on the preferences form. San Agustinillo, 8 and 9 Jan. Confirm with Iago.` },
